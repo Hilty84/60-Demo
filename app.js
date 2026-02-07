@@ -1,11 +1,3 @@
-// ============================
-// Sixty60 Easy Mode Demo
-// HTML + CSS + JS only
-// ============================
-
-// ---------- DATA ----------
-
-
 
 const PRODUCTS = [
   { id: "milk", name: "Milk 2L", price: 34.99, tag: "Dairy" },
@@ -387,4 +379,5 @@ function startVoiceSearch(){
   recognition.onerror = () => {
     speak("Sorry, I did not catch that.");
   };
+
 }
