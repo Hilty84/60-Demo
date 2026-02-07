@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sixty60 Easy Mode Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">60</div>
+      <div>
+        <h1>Sixty60 Demo</h1>
+        <p class="sub">Easy Mode + Family Assist</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnVoice" class="btn ghost" title="Voice Search">🎤</button>
+
+      <div class="toggleWrap">
+        <label class="toggleLabel">Easy Mode</label>
+        <button id="easyToggle" class="toggleBtn" aria-pressed="false">
+          OFF
+        </button>
+      </div>
+
+      <button id="btnCart" class="btn">
+        🛒 Cart <span id="cartCount" class="pill">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT -->
+    <section class="panel">
+      <div class="panelHead">
+        <h2>Essentials</h2>
+        <p class="hint">Simple, senior-friendly shopping list.</p>
+      </div>
+
+      <div class="searchRow">
+        <input id="searchInput" type="text" placeholder="Search essentials (e.g. milk, bread)" />
+        <button id="btnRead" class="btn ghost">🔊 Read</button>
+      </div>
+
+      <div id="products" class="grid"></div>
+    </section>
+
+    <!-- RIGHT -->
+    <section class="panel">
+      <div class="panelHead">
+        <h2>Your Cart</h2>
+        <p class="hint">Big buttons. Easy checkout.</p>
+      </div>
+
+      <div id="cart" class="cart"></div>
+
+      <div class="summary">
+        <div class="row">
+          <span>Items</span>
+          <strong id="summaryItems">0</strong>
+        </div>
+        <div class="row">
+          <span>Total</span>
+          <strong id="summaryTotal">R0.00</strong>
+        </div>
+
+        <button id="btnCheckout" class="btn primary">
+          Continue to Checkout →
+        </button>
+      </div>
+
+      <hr class="sep" />
+
+      <div class="panelHead">
+        <h2>Family Assist</h2>
+        <p class="hint">
+          Grandma can send a code. Aunty can help edit the cart.
+        </p>
+      </div>
+
+      <div class="assistBox">
+        <button id="btnCreateAssist" class="btn">
+          Create Assist Code
+        </button>
+
+        <div class="assistRow">
+          <input id="assistInput" type="text" placeholder="Enter assist code..." />
+          <button id="btnJoinAssist" class="btn ghost">Join</button>
+        </div>
+
+        <div id="assistStatus" class="status">
+          Not connected
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modalCard">
+      <div class="modalHead">
+        <h3>Checkout (Easy Mode)</h3>
+        <button id="btnCloseModal" class="btn ghost">✖</button>
+      </div>
+
+      <div class="form">
+        <label>
+          Delivery Address
+          <input id="addressInput" type="text" placeholder="e.g. 12 Main Road, Cape Town" />
+        </label>
+
+        <label>
+          Delivery Time
+          <select id="timeSelect">
+            <option>ASAP (60 min)</option>
+            <option>In 90 minutes</option>
+            <option>Later today</option>
+            <option>Tomorrow morning</option>
+          </select>
+        </label>
+
+        <label>
+          Notes for Driver (optional)
+          <input id="notesInput" type="text" placeholder="e.g. Please call at gate" />
+        </label>
+
+        <button id="btnPlaceOrder" class="btn primary">
+          Place Order ✔
+        </button>
+
+        <p id="orderMsg" class="orderMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
